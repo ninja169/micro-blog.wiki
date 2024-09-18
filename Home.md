@@ -219,35 +219,35 @@ Here’s an example of how you can implement it:
 First, create a custom event that will be the "subject" in this pattern.
 
 ```php
-`namespace App\Event;`
+namespace App\Event;
 
-`use Symfony\Contracts\EventDispatcher\Event;`
+use Symfony\Contracts\EventDispatcher\Event;
 
-`class WeatherChangeEvent extends Event {`
-    `public const NAME = 'weather.change';`
+class WeatherChangeEvent extends Event {
+    public const NAME = 'weather.change';
     
-    `private $temperature;`
-    `private $pressure;`
-    `private $humidity;`
+    private $temperature;
+    private $pressure;
+    private $humidity;
 
-    `public function __construct(float $temperature, float $pressure, float $humidity) {`
-        `$this->temperature = $temperature;`
-        `$this->pressure = $pressure;`
-        `$this->humidity = $humidity;`
-    `}`
+    public function __construct(float $temperature, float $pressure, float $humidity) {
+        $this->temperature = $temperature;
+        $this->pressure = $pressure;
+        $this->humidity = $humidity;
+    }
 
-    `public function getTemperature(): float {`
-        `return $this->temperature;`
-    `}`
+    public function getTemperature(): float {
+        return $this->temperature;
+    }
 
-    `public function getPressure(): float {`
-        `return $this->pressure;`
-    `}`
+    public function getPressure(): float {
+        return $this->pressure;
+    }
 
-    `public function getHumidity(): float {`
-        `return $this->humidity;`
-    `}`
-`}`
+    public function getHumidity(): float {
+        return $this->humidity;
+    }
+}
 ```
 
 **Step 2: Create Listeners (Observers)**
@@ -255,27 +255,23 @@ First, create a custom event that will be the "subject" in this pattern.
 Create listeners that will "observe" the weather change event and react to it.
 
 ```php
-`namespace App\EventListener;`
+namespace App\EventListener;
 
-`use App\Event\WeatherChangeEvent;`
+use App\Event\WeatherChangeEvent;
 
-`class PhoneDisplayListener {`
+class PhoneDisplayListener {
 
-    `public function onWeatherChange(WeatherChangeEvent $event) {`
+    public function onWeatherChange(WeatherChangeEvent $event) {
+        echo "Phone Display -> Temp: {$event->getTemperature()}, Pressure: {$event->getPressure()}, Humidity: {$event->getHumidity()}\n";
+    }
+}
 
-        `echo "Phone Display -> Temp: {$event->getTemperature()}, Pressure: {$event->getPressure()}, Humidity: {$event->getHumidity()}\n";`
+class WindowDisplayListener {
 
-    `}`
-`}`
-
-`class WindowDisplayListener {`
-
-    `public function onWeatherChange(WeatherChangeEvent $event) {`
-
-        `echo "Window Display -> Temp: {$event->getTemperature()}, Pressure: {$event->getPressure()}, Humidity: {$event->getHumidity()}\n";`
-
-    `}`
-`}`
+    public function onWeatherChange(WeatherChangeEvent $event) {
+        echo "Window Display -> Temp: {$event->getTemperature()}, Pressure: {$event->getPressure()}, Humidity: {$event->getHumidity()}\n";
+    }
+}
 ```
 
 **Step 3: Register Listeners as Services**
@@ -283,12 +279,10 @@ Create listeners that will "observe" the weather change event and react to it.
 In Symfony, you register listeners as services, typically in the services.yaml file.
 
 ```php
-`services:
-
+services:
     App\EventListener\PhoneDisplayListener:
         tags:
             - { name: 'kernel.event_listener', event: 'weather.change', method: 'onWeatherChange' }
-
     App\EventListener\WindowDisplayListener:
         tags:
             - { name: 'kernel.event_listener', event: 'weather.change', method: 'onWeatherChange' }
@@ -304,12 +298,10 @@ Other ways of registering Listeners : [https://symfony.com/doc/current/component
 Finally, dispatch the event from any part of your Symfony application (like a controller or service):
 
 ```php
-`namespace App\Controller;
+namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
-
 use App\Event\WeatherChangeEvent;
 
 class WeatherController extends AbstractController {
