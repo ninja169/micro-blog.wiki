@@ -73,63 +73,62 @@ In this example, we will create a simple weather station system, where multiple 
 
 **Step 1: Define Interfaces for Subject and Observer**
 
-`// Observer Interface`
+```// Observer Interface
 
-`interface Observer {`
+interface Observer {
 
-    `public function update(float $temperature, float $pressure, float $humidity): void;`
+    public function update(float $temperature, float $pressure, float $humidity): void;
 
-`}`
+}
 
-`// Subject Interface`
+// Subject Interface
 
-`interface Subject {`
+interface Subject {
 
-    `public function attach(Observer $observer): void;`
+    public function attach(Observer $observer): void;
 
-    `public function detach(Observer $observer): void;`
+    public function detach(Observer $observer): void;
 
-    `public function notify(): void;`
+    public function notify(): void;
 
-`}`
+}```
 
 **Step 2: Implement the Subject (WeatherStation)**
 
-`class WeatherStation implements Subject {`
+```class WeatherStation implements Subject {
 
-    `private $observers = [];`
+    private $observers = [];
 
-    `private $temperature;`
+    private $temperature;
 
-    `private $pressure;`
+    private $pressure;
 
-    `private $humidity;`
+    private $humidity;
 
+    public function attach(Observer $observer): void {
+        $this->observers[] = $observer;
+    }
 
-    `public function attach(Observer $observer): void {`
-        `$this->observers[] = $observer;`
-    `}`
+    public function detach(Observer $observer): void {
+        $this->observers = array_filter($this->observers, function($obs) use ($observer) {
+            return $obs !== $observer;
+        });
+    }
 
-    `public function detach(Observer $observer): void {`
-        `$this->observers = array_filter($this->observers, function($obs) use ($observer) {`
-            `return $obs !== $observer;`
-        `});`
-    `}`
+    public function notify(): void {
+        foreach ($this->observers as $observer) {
+            $observer->update($this->temperature, $this->pressure, $this->humidity);
+        }
+    }
 
-    `public function notify(): void {`
-        `foreach ($this->observers as $observer) {`
-            `$observer->update($this->temperature, $this->pressure, $this->humidity);`
-        `}`
-    `}`
-
-    `// Simulating weather data change`
-    `public function setWeatherData(float $temperature, float $pressure, float $humidity): void {`
-        `$this->temperature = $temperature;`
-        `$this->pressure = $pressure;`
-        `$this->humidity = $humidity;`
-        `$this->notify();`
-    `}`
-`}`
+    // Simulating weather data change`
+    public function setWeatherData(float $temperature, float $pressure, float $humidity): void {
+        $this->temperature = $temperature;
+        $this->pressure = $pressure;
+        $this->humidity = $humidity;
+        $this->notify();
+    }
+}```
 
 **Step 3: Implement Observers (Display Units)**
 
