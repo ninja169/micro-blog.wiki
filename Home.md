@@ -40,10 +40,12 @@ When critical actions occur (like a change in user roles, payments, or configura
 The observer pattern promotes loose coupling between components. For instance, the object triggering the event (subject) doesn't need to know the details about which observers (listeners) are listening to it. This makes the system more modular and easier to maintain.
 
 Example: The code that creates a user doesn't need to know about email sending, logging, or third-party notifications. These tasks are handled by listeners that observe the user registration event.
+
 2. Extensibility
 The event-based system in Symfony allows you to extend functionality without modifying existing code. New listeners can be added easily for new behaviors, and they will automatically respond to relevant events.
 
 Example: If you need to send a notification to a CRM system whenever an order is placed, you simply create a new listener for the order event, without modifying the order-processing code.
+
 3. Separation of Concerns
 By using the observer pattern, responsibilities are distributed among various components rather than being concentrated in a single place. Each listener can focus on a single responsibility.
 
@@ -52,6 +54,7 @@ Example: One listener handles sending emails, while another handles logging. The
 Listeners can be independently tested without needing to trigger the whole application flow. This modular design simplifies testing and improves code quality.
 
 Example: You can write unit tests for an email-sending listener by triggering a mock event, without needing to perform a real user registration.
+
 5. Decoupled Event Flow
 The event-dispatching system allows the core business logic to be separated from auxiliary functionalities (e.g., sending notifications, updating external services), enabling cleaner code and easier debugging.
 
@@ -59,6 +62,7 @@ The event-dispatching system allows the core business logic to be separated from
 Symfony’s event system allows behavior to be dynamically altered at runtime, such as adding or removing listeners based on configuration or specific conditions.
 
 Example: You could register specific listeners only when the application is in production mode, skipping them in development or testing environments.
+
 7. Reusability
 Listeners and event handling can be reused across multiple parts of the application or even different projects. Once a listener is created, it can be easily attached to various events.
 
