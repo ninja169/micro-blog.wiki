@@ -73,7 +73,8 @@ In this example, we will create a simple weather station system, where multiple 
 
 **Step 1: Define Interfaces for Subject and Observer**
 
-```// Observer Interface
+```php
+// Observer Interface
 
 interface Observer {
 
@@ -91,11 +92,13 @@ interface Subject {
 
     public function notify(): void;
 
-}```
+}
+```
 
 **Step 2: Implement the Subject (WeatherStation)**
 
-```class WeatherStation implements Subject {
+```php
+class WeatherStation implements Subject {
 
     private $observers = [];
 
@@ -128,30 +131,34 @@ interface Subject {
         $this->humidity = $humidity;
         $this->notify();
     }
-}```
+}
+```
 
 **Step 3: Implement Observers (Display Units)**
 
-`class PhoneDisplay implements Observer {`
+```php
+class PhoneDisplay implements Observer {
 
-    `public function update(float $temperature, float $pressure, float $humidity): void {`
+    public function update(float $temperature, float $pressure, float $humidity): void {
 
-        `echo "Phone Display -> Temp: $temperature, Pressure: $pressure, Humidity: $humidity\n";`
+        echo "Phone Display -> Temp: $temperature, Pressure: $pressure, Humidity: $humidity\n";
 
-    `}`
-`}`
+    }
+}
 
-`class WindowDisplay implements Observer {`
+class WindowDisplay implements Observer {
 
-    `public function update(float $temperature, float $pressure, float $humidity): void {`
+    public function update(float $temperature, float $pressure, float $humidity): void {
 
-        `echo "Window Display -> Temp: $temperature, Pressure: $pressure, Humidity: $humidity\n";`
+        echo "Window Display -> Temp: $temperature, Pressure: $pressure, Humidity: $humidity\n";
 
-    `}`
-`}`
+    }
+}
+```
 
 **Step 4: Using the Pattern**
-`$weatherStation = new WeatherStation();
+```php
+$weatherStation = new WeatherStation();
 
 $phoneDisplay = new PhoneDisplay();
 
@@ -172,7 +179,7 @@ $weatherStation->setWeatherData(25.5, 1013, 65);
 // Phone Display -> Temp: 25.5, Pressure: 1013, Humidity: 65
 
 // Window Display -> Temp: 25.5, Pressure: 1013, Humidity: 65
-`
+```
 
 
 
@@ -211,6 +218,7 @@ Here’s an example of how you can implement it:
 
 First, create a custom event that will be the "subject" in this pattern.
 
+```php
 `namespace App\Event;`
 
 `use Symfony\Contracts\EventDispatcher\Event;`
@@ -240,12 +248,13 @@ First, create a custom event that will be the "subject" in this pattern.
         `return $this->humidity;`
     `}`
 `}`
-
+```
 
 **Step 2: Create Listeners (Observers)**
 
 Create listeners that will "observe" the weather change event and react to it.
 
+```php
 `namespace App\EventListener;`
 
 `use App\Event\WeatherChangeEvent;`
@@ -267,12 +276,13 @@ Create listeners that will "observe" the weather change event and react to it.
 
     `}`
 `}`
-
+```
 
 **Step 3: Register Listeners as Services**
 
 In Symfony, you register listeners as services, typically in the services.yaml file.
 
+```php
 `services:
 
     App\EventListener\PhoneDisplayListener:
@@ -283,15 +293,17 @@ In Symfony, you register listeners as services, typically in the services.yaml f
         tags:
             - { name: 'kernel.event_listener', event: 'weather.change', method: 'onWeatherChange' }
 
+```
 
 Other ways of registering Listeners : [https://symfony.com/doc/current/components/event_dispatcher.html#the-dispatcher](https://symfony.com/doc/current/components/event_dispatcher.html#the-dispatcher)
-`
+
 
 
 **Step 4: Dispatch the Event**
 
 Finally, dispatch the event from any part of your Symfony application (like a controller or service):
 
+```php
 `namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -315,4 +327,4 @@ class WeatherController extends AbstractController {
         return $this->json(['status' => 'Weather data updated']);
     }
 }
-`
+```
