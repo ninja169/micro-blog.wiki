@@ -191,7 +191,7 @@ $weatherStation->setWeatherData(25.5, 1013, 65);
 * This results in cleaner, decoupled code that's easier to maintain and extend.
 
 ### **PHP's library (SPL)**
-Please check link [https://www.php.net/manual/en/intro.spl.php](https://www.php.net/manual/en/intro.spl.php)
+Please check link for interfaces \SplSubject and \SplObserver [https://www.php.net/manual/en/intro.spl.php](https://www.php.net/manual/en/intro.spl.php)
 
 
 
