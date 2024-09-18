@@ -50,6 +50,7 @@ Example: If you need to send a notification to a CRM system whenever an order is
 By using the observer pattern, responsibilities are distributed among various components rather than being concentrated in a single place. Each listener can focus on a single responsibility.
 
 Example: One listener handles sending emails, while another handles logging. They do not interfere with each other’s logic.
+
 4. Improved Testing
 Listeners can be independently tested without needing to trigger the whole application flow. This modular design simplifies testing and improves code quality.
 
